@@ -85,21 +85,13 @@
         ctx.fill();
       }
 
-      // multiple imperfect strokes make it look drawn with an actual pencil rather than a CSS border
-      const strokes = [
-        { seed: button.seed, alpha: 0.72, width: 2.2, inset: 0 },
-        { seed: button.seed + 7, alpha: 0.34, width: 1.1, inset: 1.5 },
-        { seed: button.seed + 13, alpha: 0.20, width: 0.8, inset: -0.8 }
-      ];
-
-      for (const s of strokes) {
-        wobblyButtonPath(0, 0, button.w, button.h, s.seed, s.inset);
-        ctx.strokeStyle = `rgba(86, 88, 88, ${s.alpha})`;
-        ctx.lineWidth = s.width;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.stroke();
-      }
+      // One single pencil line only: no extra light-gray duplicate outlines.
+      wobblyButtonPath(0, 0, button.w, button.h, button.seed, 0);
+      ctx.strokeStyle = hover ? 'rgba(62, 64, 64, 0.82)' : 'rgba(86, 88, 88, 0.74)';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
 
       ctx.translate(button.textX, button.textY);
       ctx.rotate(button.rot);
